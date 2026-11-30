@@ -5,6 +5,8 @@
 // stdlib-only, TypeScript erasable (Node 22). Harga dihitung dengan bigint, volatilitas dengan number.
 // Varian V29-24h: k_vol 3.8, anchor offset -78 bps, TP +245, SL +145 (positif), stages 3, trough 8,
 // rebound +20, trailing arm +130 / giveback 80, cooldown 120, max 2 tembakan, window bar 60-1350.
+// Revisi b41: staged chunk $330/bar (total 3x$330 = $990 < kas $1000) — $333/bar menghasilkan
+// action log identik dengan b40; $334/bar terlarang (3x$334 = $1002 > kas, buy ke-3 selalu reject).
 import { runBars } from './vendor/makefun-bars.ts';
 
 const SYM = 'CBBTC';
@@ -12,7 +14,7 @@ const K_VOL = 3.8; const ANCHOR_OFF = 78; const TP = 245; const SL = 145; const 
 const TROUGH_WAIT = 8; const REBOUND = 20; const TRAIL_ARM = 130; const TRAIL_GIVE = 80;
 const COOL = 120; const MAX_SHOTS = 2; const WIN_LO = 60; const WIN_HI = 1350; const INSURE_BAR = 1436;
 const BUY_SLIP = 15; const SELL_SLIP = 100;
-const CHUNK = 333000000n; const MICRO = 1500000n; const CASH_FLOOR = 2000000n;
+const CHUNK = 330000000n; const MICRO = 1500000n; const CASH_FLOOR = 2000000n;
 const BPS = 10000n;
 
 const closes: bigint[] = []; const rets: number[] = [];
